@@ -1,0 +1,29 @@
+# .github/workflows/test-dags.yml
+name: Test DAGs
+on:
+  pull_request:
+    paths: ['dags/**', 'tests/**', 'requirements.txt']
+  push:
+    branches: [main]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip install apache-airflow==2.10.0 pytest pytest-mock pytest-cov
+          pip install -r requirements.txt
+      - name: Run unit tests
+        env:
+          AIRFLOW__CORE__UNIT_TEST_MODE: "True"
+          AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+        run: |
+          pytest tests/ --ignore=tests/integration \
+            -v --tb=short \
+            --cov=dags --cov-report=term-missing \
+            --cov-fail-under=80

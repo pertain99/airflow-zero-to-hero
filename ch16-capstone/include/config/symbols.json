@@ -1,0 +1,7 @@
+{
+    "symbols": ["AAPL", "GOOGL", "MSFT", "AMZN", "TSLA"],
+    "description": "Top 5 tech stocks for StockPulse demo",
+    "api_calls_per_run": 5,
+    "daily_api_limit": 25,
+    "note": "Free tier: 25 calls/day, 5 calls/minute"
+}

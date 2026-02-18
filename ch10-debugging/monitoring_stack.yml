@@ -1,0 +1,24 @@
+# docker-compose.monitoring.yml
+services:
+  statsd-exporter:
+    image: prom/statsd-exporter:v0.26.0
+    command: --statsd.mapping-config=/etc/statsd/mapping.yml
+    volumes:
+      - ./monitoring/statsd-mapping.yml:/etc/statsd/mapping.yml
+    ports:
+      - "9102:9102"
+      - "9125:9125/udp"
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:10.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    ports:
+      - "3000:3000"

@@ -1,0 +1,23 @@
+mappings:
+  - match: "airflow.dag.*.duration"
+    name: "airflow_dag_duration_seconds"
+    labels:
+      dag_id: "$1"
+  - match: "airflow.ti.finish.*.*.*"
+    name: "airflow_task_instance_finish_total"
+    labels:
+      dag_id: "$1"
+      task_id: "$2"
+      state: "$3"
+  - match: "airflow.scheduler.heartbeat"
+    name: "airflow_scheduler_heartbeat"
+  - match: "airflow.pool.open_slots.*"
+    name: "airflow_pool_open_slots"
+    labels:
+      pool: "$1"
+  - match: "airflow.dagrun.schedule_delay.*"
+    name: "airflow_dagrun_schedule_delay_seconds"
+    labels:
+      dag_id: "$1"
+  - match: "airflow.dag_processing.import_errors"
+    name: "airflow_dag_processing_import_errors"
